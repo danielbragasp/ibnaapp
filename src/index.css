@@ -1,0 +1,568 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  :where(.flex, .grid) > :where(*) {
+    min-width: 0;
+  }
+
+  :where(p, h1, h2, h3, h4, h5, h6, span, a, label) {
+    overflow-wrap: anywhere;
+  }
+
+  :root {
+    --background: 210 25% 96%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 208 79% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 33% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 43 96% 56%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 85%;
+    --input: 214 32% 88%;
+    --ring: 208 79% 28%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 208 79% 28%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 85%;
+    --sidebar-ring: 208 79% 28%;
+
+    --success: 142 58% 50%;
+    --success-foreground: 0 0% 100%;
+    --warning: 51 100% 48%;
+    --warning-foreground: 221 57% 14%;
+
+    --heat-green: 142 58% 50%;
+    --heat-yellow: 51 100% 48%;
+    --heat-red: 0 84% 60%;
+
+    --brand-blue: 208 79% 28%;
+    --brand-green: 160 84% 39%;
+    --brand-yellow: 43 96% 56%;
+    --app-shell-from: 206 42% 92%;
+    --app-shell-via: 210 36% 97%;
+    --app-shell-to: 156 45% 94%;
+    --app-panel: 0 0% 100%;
+    --panel-glass: 0 0% 100%;
+    --panel-glass-border: 0 0% 100%;
+    --shell-shadow-rgb: 15 23 42;
+  }
+
+  .dark {
+    --background: 222 84% 5%;
+    --foreground: 210 40% 96%;
+
+    --card: 217 65% 9%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 217 65% 9%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 220 83% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 48% 14%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 215 48% 14%;
+    --muted-foreground: 215 24% 74%;
+
+    --accent: 43 96% 56%;
+    --accent-foreground: 222 84% 5%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 41% 18%;
+    --input: 215 41% 18%;
+    --ring: 220 83% 54%;
+
+    --sidebar-background: 217 65% 9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 220 83% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 48% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 215 41% 18%;
+    --sidebar-ring: 220 83% 54%;
+
+    --success: 142 58% 50%;
+    --success-foreground: 0 0% 100%;
+    --warning: 51 100% 48%;
+    --warning-foreground: 221 57% 14%;
+
+    --heat-green: 142 58% 50%;
+    --heat-yellow: 51 100% 48%;
+    --heat-red: 0 84% 60%;
+
+    --brand-blue: 220 83% 54%;
+    --brand-green: 160 84% 39%;
+    --brand-yellow: 43 96% 56%;
+    --app-shell-from: 222 84% 5%;
+    --app-shell-via: 217 65% 9%;
+    --app-shell-to: 221 64% 7%;
+    --app-panel: 220 47% 8%;
+    --panel-glass: 217 65% 9%;
+    --panel-glass-border: 215 41% 18%;
+    --shell-shadow-rgb: 2 6 23;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+    background-image:
+      radial-gradient(circle at top left, hsl(var(--brand-yellow) / 0.14), transparent 22%),
+      radial-gradient(circle at right center, hsl(var(--brand-green) / 0.10), transparent 20%),
+      radial-gradient(circle at 20% 80%, hsl(var(--brand-blue) / 0.10), transparent 24%),
+      linear-gradient(140deg, hsl(var(--app-shell-from)), hsl(var(--app-shell-via)) 46%, hsl(var(--app-shell-to)));
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-app-shell {
+    background-image:
+      radial-gradient(circle at top left, hsl(var(--brand-yellow) / 0.14), transparent 22%),
+      radial-gradient(circle at bottom right, hsl(var(--brand-green) / 0.10), transparent 18%),
+      radial-gradient(circle at top right, hsl(var(--brand-blue) / 0.11), transparent 25%),
+      linear-gradient(140deg, hsl(var(--app-shell-from)), hsl(var(--app-shell-via)) 46%, hsl(var(--app-shell-to)));
+  }
+
+  .bg-app-panel {
+    background-color: hsl(var(--app-panel));
+  }
+
+  .shadow-shell {
+    box-shadow:
+      0 24px 60px rgba(var(--shell-shadow-rgb) / 0.16),
+      0 40px 120px rgba(var(--shell-shadow-rgb) / 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+
+  .bg-panel-glass {
+    background-color: hsl(var(--panel-glass) / 0.78);
+    backdrop-filter: blur(18px);
+  }
+
+  .border-panel-glass {
+    border-color: hsl(var(--panel-glass-border) / 0.7);
+  }
+}
+
+@keyframes login-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes login-gold-glimmer {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 0.52;
+  }
+}
+
+@keyframes login-core-breathe {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.32;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.56;
+  }
+}
+
+@keyframes login-piece-assemble {
+  0% {
+    left: calc(var(--piece-x) + var(--piece-offset-x));
+    top: calc(var(--piece-y) + var(--piece-offset-y));
+    opacity: 0;
+    transform: rotate(var(--piece-rotation)) scale(0.72);
+    filter: blur(6px);
+  }
+
+  62% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    left: var(--piece-x);
+    top: var(--piece-y);
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes login-piece-drift {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(calc((var(--piece-phase) - 0.5) * 7px)) scale(1.012);
+  }
+}
+
+@keyframes login-ambient-blue {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(42px, -28px, 0);
+  }
+}
+
+@keyframes login-ambient-green {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-34px, 30px, 0);
+  }
+}
+
+@keyframes login-ambient-yellow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(26px, 34px, 0);
+  }
+}
+
+@keyframes login-panel-shimmer {
+  0% {
+    transform: translateX(-55%) rotate(12deg);
+    opacity: 0;
+  }
+
+  45% {
+    opacity: 0.28;
+  }
+
+  100% {
+    transform: translateX(180%) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes login-seal-in {
+  0%,
+  72% {
+    opacity: 0;
+    transform: scale(1.012);
+    filter: blur(2px);
+  }
+
+  100% {
+    opacity: 0.98;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@layer components {
+  .login-shell {
+    @apply relative flex min-h-screen items-center justify-center overflow-hidden p-4 sm:p-6;
+    font-family: 'DM Sans', sans-serif;
+    background-image:
+      radial-gradient(circle at 14% 16%, hsl(var(--brand-blue) / 0.18), transparent 26%),
+      radial-gradient(circle at 82% 18%, hsl(var(--brand-green) / 0.10), transparent 24%),
+      radial-gradient(circle at 72% 88%, hsl(var(--brand-yellow) / 0.12), transparent 22%),
+      linear-gradient(145deg, hsl(210 42% 97%) 0%, hsl(212 38% 95%) 38%, hsl(206 34% 92%) 100%);
+  }
+
+  .login-shell h1,
+  .login-shell h2,
+  .login-shell h3,
+  .login-shell h4,
+  .login-shell h5,
+  .login-shell h6 {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .dark .login-shell {
+    background-image:
+      radial-gradient(circle at 14% 16%, hsl(var(--brand-blue) / 0.24), transparent 28%),
+      radial-gradient(circle at 82% 18%, hsl(var(--brand-green) / 0.14), transparent 24%),
+      radial-gradient(circle at 72% 88%, hsl(var(--brand-yellow) / 0.10), transparent 22%),
+      linear-gradient(145deg, hsl(223 44% 8%) 0%, hsl(220 39% 11%) 48%, hsl(217 34% 10%) 100%);
+  }
+
+  .login-card {
+    @apply relative overflow-hidden border border-border/50 bg-card/80;
+    backdrop-filter: blur(14px);
+    box-shadow:
+      0 35px 110px rgba(24, 47, 92, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .login-card::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -40%;
+    width: 32%;
+    height: 150%;
+    background: linear-gradient(
+      120deg,
+      transparent 0%,
+      hsl(var(--brand-yellow) / 0.4) 36%,
+      hsl(var(--brand-blue) / 0.32) 64%,
+      transparent 100%
+    );
+    pointer-events: none;
+    animation: login-panel-shimmer 10s linear infinite;
+  }
+
+  .dark .login-card {
+    background-color: hsl(var(--card) / 0.66);
+    box-shadow:
+      0 40px 120px rgba(4, 8, 18, 0.64),
+      inset 0 1px 0 rgba(171, 197, 255, 0.12);
+  }
+
+  .login-showcase {
+    @apply relative flex flex-col justify-center gap-7 border-r border-border/40 p-8;
+    background-image:
+      linear-gradient(155deg, hsl(var(--brand-blue) / 0.12), transparent 52%),
+      linear-gradient(320deg, hsl(var(--brand-green) / 0.1), transparent 58%);
+  }
+
+  .login-kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-primary/80;
+    text-shadow: 0 0 18px hsl(var(--primary) / 0.32);
+  }
+
+  .login-logo-stage {
+    @apply relative mx-auto;
+    width: min(76vw, 340px);
+    aspect-ratio: 1;
+    isolation: isolate;
+  }
+
+  .login-logo-stage-compact {
+    width: min(58vw, 250px);
+    margin-bottom: 0.45rem;
+  }
+
+  .login-logo-orbit {
+    position: absolute;
+    inset: 8%;
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--brand-blue) / 0.34);
+    box-shadow:
+      0 0 0 1px hsl(var(--brand-green) / 0.2),
+      0 0 26px hsl(var(--brand-blue) / 0.2);
+    animation: login-orbit-spin 20s linear infinite;
+  }
+
+  .login-logo-goldlines {
+    position: absolute;
+    inset: 12%;
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 48%, rgba(214, 165, 66, 0.55) 48.4%, transparent 49.2%),
+      linear-gradient(118deg, transparent 43%, rgba(230, 182, 82, 0.62) 49%, transparent 56%),
+      linear-gradient(22deg, transparent 44%, rgba(245, 208, 117, 0.52) 50%, transparent 57%);
+    box-shadow:
+      inset 0 0 0 1px rgba(214, 165, 66, 0.36),
+      0 0 18px rgba(214, 165, 66, 0.26);
+    opacity: 0.32;
+    animation: login-gold-glimmer 5.8s ease-in-out infinite;
+  }
+
+  .login-logo-core-glow {
+    position: absolute;
+    inset: 18%;
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle, hsl(var(--brand-blue) / 0.4) 0%, hsl(var(--brand-green) / 0.3) 36%, transparent 72%);
+    filter: blur(24px);
+    animation: login-core-breathe 6.8s ease-in-out infinite;
+  }
+
+  .login-logo-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+  }
+
+  .login-piece {
+    position: absolute;
+    width: var(--piece-width);
+    height: var(--piece-height);
+    object-fit: contain;
+    opacity: 0;
+    animation:
+      login-piece-assemble 1.18s cubic-bezier(0.22, 0.74, 0.18, 1) both,
+      login-piece-drift var(--piece-float-duration) ease-in-out infinite;
+    animation-delay:
+      var(--piece-delay),
+      calc(var(--piece-delay) + 1.2s);
+    will-change: transform, left, top, opacity;
+  }
+
+  .login-logo-seal {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    opacity: 0;
+    filter: drop-shadow(0 10px 22px rgba(20, 70, 160, 0.22));
+    animation: login-seal-in 1.9s ease-out both;
+  }
+
+  .login-piece-blue {
+    filter: drop-shadow(0 9px 18px rgba(18, 76, 170, 0.3));
+  }
+
+  .login-piece-green {
+    filter: drop-shadow(0 8px 16px rgba(17, 131, 85, 0.28));
+  }
+
+  .login-piece-yellow {
+    filter: drop-shadow(0 8px 16px rgba(191, 143, 11, 0.26));
+  }
+
+  .login-logo-fallback {
+    position: absolute;
+    inset: 18%;
+    width: 64%;
+    height: 64%;
+    object-fit: contain;
+    animation: login-core-breathe 5.5s ease-in-out infinite;
+    filter: drop-shadow(0 12px 30px rgba(20, 64, 149, 0.25));
+  }
+
+  .login-ambient {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    filter: blur(58px);
+    opacity: 0.3;
+  }
+
+  .login-ambient-blue {
+    top: -4.5rem;
+    left: -5rem;
+    width: 23rem;
+    height: 23rem;
+    background: hsl(var(--brand-blue) / 0.62);
+    animation: login-ambient-blue 19s ease-in-out infinite;
+  }
+
+  .login-ambient-green {
+    right: -6rem;
+    bottom: -4rem;
+    width: 22rem;
+    height: 22rem;
+    background: hsl(var(--brand-green) / 0.58);
+    animation: login-ambient-green 22s ease-in-out infinite;
+  }
+
+  .login-ambient-yellow {
+    top: 36%;
+    left: 50%;
+    width: 18rem;
+    height: 18rem;
+    background: hsl(var(--brand-yellow) / 0.48);
+    animation: login-ambient-yellow 25s ease-in-out infinite;
+  }
+
+  @media (max-width: 767px) {
+    .login-card {
+      max-width: 430px;
+    }
+
+    .login-ambient {
+      opacity: 0.22;
+      filter: blur(44px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-shell * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
